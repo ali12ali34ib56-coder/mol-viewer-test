@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار 3Dmol.js</title>
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <style>
+    body { margin: 0; background: #111; }
+    #viewer { width: 100vw; height: 100vh; position: relative; }
+  </style>
+</head>
+<body>
+  <div id="viewer"></div>
+  <script>
+    const viewer = $3Dmol.createViewer("viewer", { backgroundColor: "black" });
+    fetch("./ethanol.sdf")
+      .then((res) => res.text())
+      .then((data) => {
+        viewer.addModel(data, "sdf");
+        viewer.setStyle({}, { stick: {}, sphere: { scale: 0.25 } });
+        viewer.zoomTo();
+        viewer.render();
+      });
+  </script>
+</body>
+</html>
